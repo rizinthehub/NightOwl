@@ -228,6 +228,21 @@ Every visit is auto-classified into one of three categories:
 
 ---
 
+## 📊 Shadow Schedule
+
+The marquee visualization — two side-by-side D3 heatmaps revealing your browsing split:
+
+<img src="./assets/shadow-schedule-preview.png" alt="Shadow Schedule — Day Self heatmap (green Productive cells) alongside Night Self heatmap (pink Escapist cells)" width="100%" />
+
+- 🟢 **Productive** — GitHub, Stack Overflow, Notion, Jira
+- 🔵 **Exploratory** — Wikipedia, Medium, documentation sites
+- 🔴 **Escapist** — Reddit, YouTube, Netflix, Instagram
+- ⬜ **No data** — You were asleep (hopefully)
+
+Hover any cell → see the top 3 domains, time spent, and category breakdown.
+
+---
+
 ## 🗺️ Roadmap
 
 ### v1.0 — MVP (Current)
