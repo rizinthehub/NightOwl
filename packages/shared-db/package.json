@@ -1,0 +1,13 @@
+﻿{
+  "name": "nightowl-shared-db",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "dexie": "^4.0.0",
+    "nightowl-shared-types": "workspace:*",
+    "nightowl-shared-classifier": "workspace:*",
+    "nightowl-shared-tokens": "workspace:*"
+  }
+}
