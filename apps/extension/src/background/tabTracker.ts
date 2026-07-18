@@ -10,11 +10,14 @@ export async function onTabUpdated(
   changeInfo: chrome.tabs.TabChangeInfo,
   tab: chrome.tabs.Tab,
 ): Promise<void> {
-  if (changeInfo.status !== 'complete' || !changeInfo.url) return;
+  if (changeInfo.status !== 'complete') return;
   if (shouldSkipForIncognito(tab)) return;
   if (!(await isTrackingEnabled())) return;
 
-  const domain = extractRegistrableDomain(tab.url ?? '');
+  const url = changeInfo.url ?? tab.url;
+  if (!url) return;
+
+  const domain = extractRegistrableDomain(url);
   if (!domain) return;
 
   await closeDwellIfAny(tabId);
@@ -26,7 +29,7 @@ export async function onTabUpdated(
   await setActiveDwell({
     tabId,
     domain,
-    fullUrl: tab.url ?? '',
+    fullUrl: url,
     windowId: tab.windowId,
     startedAt: now,
     isIncognito: false,

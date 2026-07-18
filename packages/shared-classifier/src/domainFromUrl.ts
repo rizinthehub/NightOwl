@@ -1,3 +1,4 @@
+import { DEFAULT_DOMAIN_MAP } from './defaultDomains';
 const BLACKLISTED_SCHEMES = ['chrome:', 'chrome-extension:', 'moz-extension:', 'edge:', 'brave:', 'about:', 'file:', 'javascript:', 'data:', 'view-source:'];
 const BLACKLISTED_HOSTNAMES = new Set(['localhost', '127.0.0.1', '0.0.0.0', '::1']);
 const LOCAL_TLD_SUFFIXES = ['.local', '.internal', '.lan', '.test', '.example'];
@@ -32,7 +33,7 @@ export function extractRegistrableDomain(rawUrl: string): string | null {
   if (BLACKLISTED_HOSTNAMES.has(hostname)) return null;
   if (LOCAL_TLD_SUFFIXES.some((suffix) => hostname.endsWith(suffix))) return null;
 
-  const { DEFAULT_DOMAIN_MAP } = require('./defaultDomains');
+ 
   if (DEFAULT_DOMAIN_MAP[hostname]) return hostname;
 
   const parts = hostname.split('.');
