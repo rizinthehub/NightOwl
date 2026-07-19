@@ -5,6 +5,18 @@ import { handleGetTrackingEnabled } from './handlers/getTrackingEnabled';
 import { handleSetTrackingEnabled } from './handlers/setTrackingEnabled';
 import { handleOpenDashboard } from './handlers/openDashboard';
 import { handleGetStorageQuota } from './handlers/getStorageQuota';
+import { handleExportAllData } from './handlers/exportAllData';
+import { handleDeleteAllData } from './handlers/deleteAllData';
+import { handleSetDomainOverride } from './handlers/setDomainOverride';
+
+const DeleteAllDataRequestSchema = z.object({
+  confirmation: z.literal('DELETE'),
+}).strict();
+
+const SetDomainOverrideRequestSchema = z.object({
+  domain: z.string().min(3).max(255).regex(/^[a-z0-9.-]+\.[a-z]{2,}$/),
+  category: z.enum(['PRODUCTIVE', 'EXPLORATORY', 'ESCAPIST']).nullable(),
+}).strict();
 
 export function onMessage(
   msg: unknown,
@@ -17,7 +29,7 @@ export function onMessage(
       console.error('[NightOwl] Handler error:', err);
       sendResponse({ ok: false, error: { code: 'INTERNAL', message: String(err) } });
     });
-  return true; // keep message channel open for async response
+  return true;
 }
 
 async function handleAsync(msg: unknown): Promise<{ ok: boolean; data?: unknown; error?: { code: string; message: string } }> {
@@ -47,6 +59,20 @@ async function handleAsync(msg: unknown): Promise<{ ok: boolean; data?: unknown;
       }
       case MessageType.MSG_GET_STORAGE_QUOTA: {
         const data = await handleGetStorageQuota();
+        return { ok: true, data };
+      }
+      case MessageType.MSG_EXPORT_ALL_DATA: {
+        const data = await handleExportAllData();
+        return { ok: true, data };
+      }
+      case MessageType.MSG_DELETE_ALL_DATA: {
+        const p = DeleteAllDataRequestSchema.parse(payload);
+        const data = await handleDeleteAllData(p);
+        return { ok: true, data };
+      }
+      case MessageType.MSG_SET_DOMAIN_OVERRIDE: {
+        const p = SetDomainOverrideRequestSchema.parse(payload);
+        const data = await handleSetDomainOverride(p);
         return { ok: true, data };
       }
       case MessageType.MSG_SETTINGS_CHANGED:
