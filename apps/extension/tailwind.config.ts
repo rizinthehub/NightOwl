@@ -1,7 +1,10 @@
 import type { Config } from 'tailwindcss';
 
 export default {
-  content: ['./src/**/*.{ts,tsx,html}'],
+  content: [
+    './src/**/*.{ts,tsx,html}',
+    '../../apps/web-dashboard/src/**/*.{ts,tsx,html}',
+  ],
   theme: {
     extend: {
       colors: {
@@ -10,6 +13,7 @@ export default {
           elevated: 'var(--color-bg-elevated)',
           overlay: 'var(--color-bg-overlay)',
           sunken: 'var(--color-bg-sunken)',
+          surface: 'var(--color-bg-surface)',
         },
         surface: {
           DEFAULT: 'var(--color-surface)',
@@ -27,6 +31,7 @@ export default {
           tertiary: 'var(--color-text-tertiary)',
           disabled: 'var(--color-text-disabled)',
           inverse: 'var(--color-text-inverse)',
+          muted: 'var(--color-text-muted)',
         },
         accent: {
           DEFAULT: 'var(--color-accent)',
@@ -34,6 +39,11 @@ export default {
           pressed: 'var(--color-accent-pressed)',
           muted: 'var(--color-accent-muted)',
           glow: 'var(--color-accent-glow)',
+          mint: 'var(--color-accent-mint)',
+        },
+        status: {
+          error: 'var(--color-status-error)',
+          success: 'var(--color-status-success)',
         },
         window: {
           morning: 'var(--color-window-morning)',

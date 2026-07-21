@@ -1,0 +1,25 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "types": ["vite/client"],
+    "paths": {
+      "nightowl-shared-types": ["../../packages/shared-types/src/index.ts"],
+      "nightowl-shared-tokens": ["../../packages/shared-tokens/src/index.ts"],
+      "nightowl-shared-classifier": ["../../packages/shared-classifier/src/index.ts"],
+      "nightowl-shared-db": ["../../packages/shared-db/src/index.ts"]
+    }
+  },
+  "include": ["src"]
+}

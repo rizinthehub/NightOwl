@@ -61,7 +61,7 @@ export function PopupApp() {
         <QuickStats scope={scope} trackingEnabled={enabled} />
       </div>
 
-      <TrackingToggle enabled={enabled} onToggle={toggle} />
+            <TrackingToggle enabled={enabled} onToggle={toggle} />
       <PopupFooter />
 
       {toasts.length > 0 && (
