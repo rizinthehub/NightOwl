@@ -2,6 +2,10 @@ import { copy } from '../lib/copy';
 import { useCurrentWeekReport } from '../hooks/useCurrentWeekReport';
 import { LoadingState } from '../components/feedback/LoadingState';
 import { EmptyState } from '../components/feedback/EmptyState';
+import { ShadowScheduleHeader } from '../components/shadow/ShadowScheduleHeader';
+import { ShadowSchedule } from '../components/shadow/ShadowSchedule';
+import { HonestLinkedInSection } from '../components/honest/HonestLinkedInSection';
+import { WeeklyReportCards } from '../components/report/WeeklyReportCards';
 
 export function ShadowScheduleRoute() {
   const report = useCurrentWeekReport();
@@ -11,11 +15,15 @@ export function ShadowScheduleRoute() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-2">{copy.dashboard.shadow.hero}</h1>
-      <p className="text-text-secondary text-sm mb-6">Week {report.weekStartDate} — {report.weekEndDate}</p>
-      <div className="bg-bg-surface rounded-xl border border-border-default p-6 text-center text-text-muted">
-        Shadow Schedule heatmaps will render here in Phase 5.
-      </div>
+      <ShadowScheduleHeader
+        weekStart={report.weekStartDate}
+        weekEnd={report.weekEndDate}
+        totalVisits={report.totalVisits}
+        totalDurationMs={report.totalDurationMs}
+      />
+      <ShadowSchedule data={report.shadowSchedule} />
+      <HonestLinkedInSection data={report.honestVsLinkedIn} />
+      <WeeklyReportCards report={report} />
     </div>
   );
 }

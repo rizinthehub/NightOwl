@@ -8,3 +8,4 @@ export * from './aggregation/shadowSchedule';
 export * from './aggregation/honestVsLinkedIn';
 export * from './retention/autoPurge';
 export * from './storage/quota';
+export { buildWeeklyReport } from './aggregation/weeklyReport';

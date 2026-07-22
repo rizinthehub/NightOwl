@@ -1,7 +1,10 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { copy } from '../../lib/copy';
+import { WeekPicker } from '../filters/WeekPicker';
 
 export function TopBar() {
+  const location = useLocation();
+
   return (
     <header className="border-b border-border-default bg-bg-surface/50 backdrop-blur-sm sticky top-0 z-30">
       <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
@@ -42,6 +45,7 @@ export function TopBar() {
             {copy.dashboard.nav.settings}
           </NavLink>
         </nav>
+        {(location.pathname === '/' || location.pathname.startsWith('/week/')) && <WeekPicker />}
       </div>
     </header>
   );
