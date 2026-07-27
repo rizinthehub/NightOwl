@@ -2,9 +2,14 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "dist",
-    "rootDir": "src",
     "jsx": "react-jsx",
-    "types": ["chrome", "vite/client"]
+    "types": ["chrome", "vite/client"],
+    "paths": {
+      "nightowl-shared-types": ["../../packages/shared-types/src/index.ts"],
+      "nightowl-shared-tokens": ["../../packages/shared-tokens/src/index.ts"],
+      "nightowl-shared-classifier": ["../../packages/shared-classifier/src/index.ts"],
+      "nightowl-shared-db": ["../../packages/shared-db/src/index.ts"]
+    }
   },
   "include": ["src"]
 }

@@ -13,7 +13,7 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "types": ["vite/client"],
+    "types": ["vite/client", "chrome"],
     "paths": {
       "nightowl-shared-types": ["../../packages/shared-types/src/index.ts"],
       "nightowl-shared-tokens": ["../../packages/shared-tokens/src/index.ts"],

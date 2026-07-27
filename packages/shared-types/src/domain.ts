@@ -1,4 +1,5 @@
 import type { TimeWindow, BehaviorCategory } from './enums';
+import type { WeeklyReport } from './charts';
 
 export interface Visit {
   id?: number;

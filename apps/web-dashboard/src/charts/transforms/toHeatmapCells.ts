@@ -29,19 +29,18 @@ export function cellToRenderData(
     ? Math.min(cell.totalDurationMs / Math.max(maxDuration, 1), 1) * 0.85 + 0.15
     : 0.08;
 
-  let fill: string;
+    let fill: string;
   if (cell.dominantCategory) {
-    fill = CATEGORY_COLORS[cell.dominantCategory];
+    fill = CATEGORY_COLORS[cell.dominantCategory]!;
   } else if (cell.totalDurationMs > 0) {
     const heatIndex = Math.min(
       Math.floor((cell.totalDurationMs / Math.max(maxDuration, 1)) * (HEAT_SCALE.length - 1)),
       HEAT_SCALE.length - 1,
     );
-    fill = HEAT_SCALE[Math.max(heatIndex, 1)];
+    fill = HEAT_SCALE[Math.max(heatIndex, 1)]!;
   } else {
-    fill = HEAT_SCALE[0];
+    fill = HEAT_SCALE[0]!;
   }
-
   const topDomains = cell.topDomainsInCell.map(d => d.domain);
   const hours = Math.floor(cell.totalDurationMs / 3600000);
   const mins = Math.floor((cell.totalDurationMs % 3600000) / 60000);

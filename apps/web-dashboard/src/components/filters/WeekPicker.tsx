@@ -64,6 +64,7 @@ export function WeekPicker() {
       }
       return;
     }
+
     switch (e.key) {
       case 'ArrowDown':
         e.preventDefault();
@@ -76,7 +77,7 @@ export function WeekPicker() {
       case 'Enter':
         e.preventDefault();
         if (focusedIndex >= 0 && focusedIndex < weeks.length) {
-          handleSelect(weeks[focusedIndex].id);
+          handleSelect(weeks[focusedIndex]!.id);
         }
         break;
       case 'Escape':

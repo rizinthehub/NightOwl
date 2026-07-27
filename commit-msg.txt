@@ -1,0 +1,71 @@
+feat: complete Phase 6 -- data management with export, delete, settings, domains, quota warning and Vercel import
+
+This phase builds all the user-facing data management surfaces for the
+NightOwl dashboard. Before this, the dashboard could display data
+(heatmaps, honest vs LinkedIn, weekly reports) but couldnt manage it.
+Now users have full control over their data lifecycle.
+
+Created 17 new files and modified 19 existing files.
+
+Export infrastructure:
+- downloadJson.ts -- creates JSON Blob, generates download link, auto-clicks, revokes URL after 1s
+- sendMessage.ts -- typed wrapper around chrome.runtime.sendMessage with HOSTING_MODE guard, error handling, and generic response typing
+- ExportButton -- primary button that sends MSG_EXPORT_ALL_DATA, downloads JSON, shows success toast with visit count and filename
+
+Delete infrastructure:
+- DeleteDataButton -- danger button in separate sub-panel with 24px spacing and border divider from export
+- DeleteConfirmModal -- 560px modal with red warning strip, live IndexedDB counts, reassurance line, DELETE confirmation input, and disabled danger button until input matches DELETE exactly
+
+UI primitives:
+- Modal -- scrim backdrop, focus trap, Escape key, size variants (sm 480px, md 560px, lg 720px), auto-focus first focusable element
+- Input -- text input with label, error state, mono variant, accent focus ring
+- ToastProvider -- React context with bottom-right portal, accent stripe per kind, 4s auto-dismiss, click to dismiss
+
+SettingsRoute (5 sections in Cards):
+1. Data Control -- ExportButton + DeleteDataButton
+2. Retention -- 90-day auto-purge info
+3. Sync stub -- V2 placeholder
+4. Privacy -- links to privacy page and GitHub repo
+5. About -- version, browser, tagline from chrome.runtime.getManifest()
+
+DomainsRoute (full domain management):
+- useAllDomains hook -- aggregates per-domain stats from visits + overrides, resolves effective categories, accepts refreshKey for re-fetch after override save
+- DomainListControls -- search input, sort dropdown (time/visits/name), category filter chips with category colors
+- DomainList -- paginated Card (padded=false, PAGE_SIZE=20) with Prev/Next footer
+- DomainRow -- 56px row with rank, domain name, duration, visit count, DomainCategoryBadge
+- DomainCategoryBadge -- colored pill with dot and label, asterisk prefix for overrides, clickable opens override modal
+- CategoryOverrideModal -- 480px modal with 3 radio category buttons, reset-to-default option, sends MSG_SET_DOMAIN_OVERRIDE
+
+QuotaWarningBanner:
+- useStorageQuota hook -- extension mode calls MSG_GET_STORAGE_QUOTA, Vercel mode uses navigator.storage.estimate()
+- QuotaWarningBanner -- 44px amber banner at fraction >= 0.8 with Export + Purge links, inserted in AppShell between TopBar and main
+
+ImportRoute (Vercel mode only):
+- Drag-and-drop JSON import with stages: reading, validating, writing, done
+- Validates NightOwlExport shape without Zod
+- Large file warning (>20MB)
+- Writes to IndexedDB via transaction, then navigates to /
+
+Bug fixes:
+- toHeatmapCells.ts -- non-null assertions on CATEGORY_COLORS/HEAT_SCALE index access
+- weeklyReport.ts -- non-null assertion on CATEGORIES_IN_ORDER[0]
+- domain.ts -- added missing WeeklyReport import for WeeklyReportRow.reportData
+- WeekPicker.tsx -- rewrote entire file fixing JSX template literal syntax (aria-label, className, navigate)
+- sendMessage.ts -- installed @types/chrome AND added chrome to tsconfig types array
+- WeekReportRoute.tsx -- removed title prop from ErrorState (only accepts message)
+- ErrorState/EmptyState.tsx -- fixed CSS class concatenation bugs (missing spaces)
+- exportAllData.ts -- proper NightOwlExport and ExportAllDataResponse types instead of loose Record
+- extension tsconfig.json -- removed rootDir causing TS6059 boundary errors, added shared-package paths
+- useAllDomains.ts -- fixed classifyDomain call (2 args + object return, not 1 arg + primitive)
+
+Updated components:
+- Card.tsx -- added padded prop (default true)
+- Spinner.tsx -- added className prop
+- DashboardApp.tsx -- wrapped in ToastProvider
+- AppShell.tsx -- added QuotaWarningBanner + useStorageQuota
+- copy.ts -- expanded with ~20 new strings
+- index.css -- added fade-in and modal-in animations
+
+Packages installed:
+- lucide-react (nightowl-web-dashboard)
+- @types/chrome (nightowl-web-dashboard devDependency)

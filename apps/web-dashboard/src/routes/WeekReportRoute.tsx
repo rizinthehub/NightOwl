@@ -14,14 +14,13 @@ export function WeekReportRoute() {
   const { weekId } = useParams<{ weekId: string }>();
 
   if (!weekId) {
-    return <ErrorState title="Invalid week" message="No week ID provided in the URL." />;
+    return <ErrorState message="No week ID provided in the URL." />;
   }
 
   const dateCheck = new Date(weekId + 'T00:00:00');
   if (isNaN(dateCheck.getTime()) || dateCheck.getDay() !== 1) {
     return (
       <ErrorState
-        title="Invalid week ID"
         message={`"${weekId}" is not a valid Monday date in YYYY-MM-DD format.`}
       />
     );
@@ -29,13 +28,18 @@ export function WeekReportRoute() {
 
   const report = useWeekReport(weekId);
 
-  if (report === undefined) return <LoadingState label={`Loading ${formatWeekRange(weekId)}…`} />;
-  if (report === null) return (
-    <EmptyState
-      title={`No data for ${formatWeekRange(weekId)}`}
-      body="NightOwl wasn't tracking during this week. Browse some sites to fill your schedule."
-    />
-  );
+  if (report === undefined) {
+    return <LoadingState label={`Loading ${formatWeekRange(weekId)}…`} />;
+  }
+
+  if (report === null) {
+    return (
+      <EmptyState
+        title={`No data for ${formatWeekRange(weekId)}`}
+        body="NightOwl wasn't tracking during this week. Browse some sites to fill your schedule."
+      />
+    );
+  }
 
   return (
     <div>

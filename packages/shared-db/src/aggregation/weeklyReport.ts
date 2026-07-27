@@ -1,7 +1,11 @@
 import type { Visit, BehaviorCategory, TimeWindow, WeeklyReport, DomainStat, HeatmapCell, HeatmapMatrix, ShadowScheduleData, HonestVsLinkedInData } from 'nightowl-shared-types';
+
 import { classifyDomain } from 'nightowl-shared-classifier';
+
 import { bucketTimestamp, getIsoWeekStart, getIsoDayOfWeek, getHourOfDay } from 'nightowl-shared-classifier';
+
 import { TOP_DOMAINS_OVERALL_LIMIT, TOP_DOMAINS_PER_WINDOW_LIMIT, TOP_DOMAINS_PER_CELL_LIMIT, DOMINANT_CATEGORY_THRESHOLD } from 'nightowl-shared-tokens';
+
 import { CATEGORIES_IN_ORDER, DAY_SELF_HOURS, NIGHT_SELF_HOURS } from 'nightowl-shared-types';
 
 export function buildWeeklyReport(
@@ -154,7 +158,7 @@ function buildHeatmapMatrix(
     if (c.totalDurationMs > 0) {
       const maxCat = CATEGORIES_IN_ORDER.reduce(
         (best, cat) => c.categorySplit[cat] > c.categorySplit[best] ? cat : best,
-        CATEGORIES_IN_ORDER[0],
+        CATEGORIES_IN_ORDER[0]!,    // ← THE FIX: added ! non-null assertion
       );
       if (c.categorySplit[maxCat] / c.totalDurationMs >= DOMINANT_CATEGORY_THRESHOLD) {
         dominantCategory = maxCat;
